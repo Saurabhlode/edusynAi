@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSync - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <main class="container">
+    <section class="panel login-panel" id="loginPanel">
+      <p class="eyebrow">Edu Cloud Portal</p>
+      <h1>Welcome to EduSync</h1>
+      <p class="subtitle">Choose your role and sign in.</p>
+
+      <div class="role-tabs" id="roleTabs">
+        <button class="tab active" data-role="admin">Admin</button>
+        <button class="tab" data-role="teacher">Teacher</button>
+        <button class="tab" data-role="student">Student</button>
+      </div>
+
+      <form id="loginForm" class="editor-form">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="Enter your email" required />
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" required />
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <div id="googleLoginPanel" class="google-login hidden" aria-live="polite">
+        <div class="google-divider"><span>or continue with</span></div>
+        <div id="googleLoginBtn" class="google-login-btn"></div>
+        <p id="googleLoginHint" class="google-note"></p>
+      </div>
+
+      <p id="message" class="message"></p>
+
+    </section>
+
+    <section class="panel dashboard hidden" id="dashboardPanel">
+      <div class="dash-header">
+        <div>
+          <p class="eyebrow" id="dashRole">Role</p>
+          <h2 id="dashTitle">Dashboard</h2>
+        </div>
+        <button id="logoutBtn" class="btn-secondary logout-btn">Logout</button>
+      </div>
+
+      <section class="mobile-dashboard hidden" id="mobileDashboard">
+        <header class="mobile-topbar">
+          <button id="mobileMenuBtn" class="icon-btn" type="button" aria-label="Menu">☰</button>
+          <h3>Dashboard</h3>
+          <div class="topbar-actions">
+            <button id="mobileSearchBtn" class="icon-btn" type="button" aria-label="Search">⌕</button>
+            <button id="mobileRefreshBtn" class="icon-btn" type="button" aria-label="Refresh">⟳</button>
+            <button id="mobileLogoutBtn" class="icon-btn" type="button" aria-label="Logout">⎋</button>
+          </div>
+        </header>
+
+        <div id="menuBackdrop" class="menu-backdrop hidden"></div>
+        <aside id="dashboardMenu" class="dashboard-menu hidden" aria-label="Dashboard menu">
+          <div class="dashboard-menu-head">
+            <div>
+              <p class="eyebrow">Quick Access</p>
+              <h4 class="modules-title">Modules</h4>
+            </div>
+            <button id="closeMenuBtn" class="icon-btn" type="button" aria-label="Close menu">×</button>
+          </div>
+          <div class="module-grid" id="moduleGrid"></div>
+        </aside>
+
+        <p id="moduleStatus" class="message"></p>
+        <div class="dashboard-welcome">
+          <h4>Open the menu to see your modules</h4>
+          <p>Use the menu button to jump to the tools for your role.</p>
+        </div>
+
+        <nav class="mobile-bottom-nav" id="mobileBottomNav">
+          <button class="active" id="mobileNavDashboard" data-view="dashboard" type="button">Dashboard</button>
+        </nav>
+      </section>
+
+      <section class="admin-overview hidden" id="adminOverview">
+        <h3 id="adminOverviewTitle">Overview Panel</h3>
+
+        <div class="stats-grid">
+          <article class="stat-tile"><p>Total Teachers</p><h4 id="totalTeachers">0</h4></article>
+          <article class="stat-tile"><p>Total Students</p><h4 id="totalStudents">0</h4></article>
+          <article class="stat-tile"><p>Total Classrooms</p><h4 id="totalClassrooms">0</h4></article>
+          <article class="stat-tile"><p>Today's Classes</p><h4 id="todayClasses">0</h4></article>
+          <article class="stat-tile"><p>Free Classrooms</p><h4 id="freeClassrooms">0</h4></article>
+          <article class="stat-tile"><p>Attendance Percentage</p><h4 id="attendancePercentage">0%</h4></article>
+        </div>
+
+        <article class="holiday-tile" id="upcomingHolidayPanel">
+          <h4>Upcoming Holidays</h4>
+          <ul id="holidayList"></ul>
+        </article>
+
+        <div class="chart-grid" id="overviewChartsPanel">
+          <article class="chart-tile">
+            <h4>Classes by Grade (Bar)</h4>
+            <canvas id="classesBarChart"></canvas>
+          </article>
+          <article class="chart-tile">
+            <h4>Classroom Occupancy (Pie)</h4>
+            <canvas id="occupancyPieChart"></canvas>
+          </article>
+        </div>
+
+        <article class="editor-tile" id="overviewEditorPanel">
+          <h4>Update Overview Data</h4>
+          <form id="overviewForm" class="editor-form">
+            <label for="ovTeachers">Total Teachers</label>
+            <input id="ovTeachers" type="number" min="0" required />
+            <label for="ovStudents">Total Students</label>
+            <input id="ovStudents" type="number" min="0" required />
+            <label for="ovClassrooms">Total Classrooms</label>
+            <input id="ovClassrooms" type="number" min="0" required />
+            <label for="ovTodayClasses">Today's Classes</label>
+            <input id="ovTodayClasses" type="number" min="0" required />
+            <label for="ovFreeClassrooms">Free Classrooms</label>
+            <input id="ovFreeClassrooms" type="number" min="0" required />
+            <label for="ovAttendance">Attendance Percentage</label>
+            <input id="ovAttendance" type="number" min="0" max="100" required />
+            <label for="ovGrades">Grade Labels (comma separated)</label>
+            <input id="ovGrades" type="text" placeholder="Grade 6, Grade 7, Grade 8" required />
+            <label for="ovGradeValues">Classes per Grade (comma separated)</label>
+            <input id="ovGradeValues" type="text" placeholder="6, 8, 7" required />
+            <label for="ovOccupied">Occupied Classrooms</label>
+            <input id="ovOccupied" type="number" min="0" required />
+            <label for="ovFree">Free Classrooms (Chart)</label>
+            <input id="ovFree" type="number" min="0" required />
+            <label for="ovHolidays">Upcoming Holidays (one per line: YYYY-MM-DD|Holiday Name)</label>
+            <textarea id="ovHolidays" rows="4" placeholder="2026-03-14|Holi"></textarea>
+            <button type="submit" class="btn-primary">Save Overview</button>
+            <p id="overviewMessage" class="message"></p>
+          </form>
+        </article>
+
+        <article class="teacher-tile" id="teacherManagementPanel">
+          <h4>Teacher Management</h4>
+          <form id="teacherForm" class="editor-form">
+            <input type="hidden" id="teacherId" />
+            <label for="teacherName">Teacher Name</label>
+            <input id="teacherName" type="text" placeholder="Ananya Sharma" required />
+            <label for="teacherEmail">Teacher Email</label>
+            <input id="teacherEmail" type="email" placeholder="ananya@edusync.ai" required />
+            <label for="teacherSubjects">Assign Subjects (comma separated)</label>
+            <input id="teacherSubjects" type="text" placeholder="Math, Physics" required />
+
+            <div class="slot-box">
+              <p class="slot-title">Set Available Time Slots</p>
+              <div class="slot-grid">
+                <select id="slotDay">
+                  <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                  <option>Thursday</option><option>Friday</option><option>Saturday</option>
+                </select>
+                <input id="slotStart" type="time" />
+                <input id="slotEnd" type="time" />
+                <input id="slotClassroom" type="text" placeholder="Room A-102" />
+              </div>
+              <button type="button" id="addSlotBtn" class="btn-secondary">Add Slot</button>
+              <div id="slotList" class="slot-list"></div>
+            </div>
+
+            <button type="submit" class="btn-primary">Save Teacher</button>
+            <button type="button" id="cancelTeacherEdit" class="btn-secondary hidden">Cancel Edit</button>
+            <p id="teacherMessage" class="message"></p>
+            <div id="conflictWarning" class="warning-box hidden"></div>
+          </form>
+
+          <div class="teacher-table-wrap">
+            <h5>View Teacher Schedule</h5>
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Subjects</th>
+                  <th>Schedule</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="student-tile" id="studentManagementPanel">
+          <h4>Student Management</h4>
+          <form id="studentForm" class="editor-form">
+            <input type="hidden" id="studentId" />
+            <label for="studentName">Student Name</label>
+            <input id="studentName" type="text" placeholder="Riya Gupta" required />
+            <label for="studentEmail">Student Email</label>
+            <input id="studentEmail" type="email" placeholder="riya@edusync.ai" required />
+            <label for="studentClass">Assign Class</label>
+            <input id="studentClass" type="text" placeholder="Class 10" required />
+            <label for="studentDivision">Assign Division</label>
+            <input id="studentDivision" type="text" placeholder="A" required />
+            <label for="studentAttendance">Attendance Percentage</label>
+            <input id="studentAttendance" type="number" min="0" max="100" placeholder="92" />
+            <button type="submit" class="btn-primary">Save Student</button>
+            <button type="button" id="cancelStudentEdit" class="btn-secondary hidden">Cancel Edit</button>
+            <p id="studentMessage" class="message"></p>
+          </form>
+
+          <div class="csv-box">
+            <h5>Bulk Upload via CSV</h5>
+            <p class="google-note">CSV columns: <code>name,email,className(or class),division,attendancePercentage</code></p>
+            <input id="studentCsvFile" type="file" accept=".csv,text/csv" />
+            <button type="button" id="uploadCsvBtn" class="btn-secondary">Upload CSV</button>
+            <p id="csvMessage" class="message"></p>
+          </div>
+
+          <div class="teacher-table-wrap">
+            <h5>Students Attendance & Status</h5>
+            <table class="teacher-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Class/Division</th>
+                  <th>Attendance</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="subject-tile" id="subjectManagementPanel">
+          <h4>Subject Management</h4>
+          <form id="subjectForm" class="editor-form">
+            <input type="hidden" id="subjectId" />
+            <label for="subjectName">Add Subject</label>
+            <input id="subjectName" type="text" placeholder="Data Structures" required />
+            <label for="subjectHours">Set Hours Per Week</label>
+            <input id="subjectHours" type="number" min="1" max="20" required />
+            <label for="subjectFaculty">Assign Faculty</label>
+            <input id="subjectFaculty" type="text" placeholder="Ananya Sharma" required />
+            <label for="subjectSemester">Assign Semester</label>
+            <input id="subjectSemester" type="text" placeholder="Semester 5" required />
+            <button type="submit" class="btn-primary">Save Subject</button>
+            <button type="button" id="subjectCancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+            <p id="subjectMessage" class="message"></p>
+          </form>
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead><tr><th>Subject</th><th>Hours/Week</th><th>Faculty</th><th>Semester</th><th>Actions</th></tr></thead>
+              <tbody id="subjectTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="classroom-tile" id="classroomManagementPanel">
+          <h4>Classroom Management</h4>
+          <form id="classroomForm" class="editor-form">
+            <input type="hidden" id="classroomId" />
+            <label for="classroomName">Add Classroom</label>
+            <input id="classroomName" type="text" placeholder="Room A-101" required />
+            <label for="classroomCapacity">Set Capacity</label>
+            <input id="classroomCapacity" type="number" min="1" required />
+            <label for="classroomType">Mark Lab / Smart Room</label>
+            <select id="classroomType">
+              <option value="normal">Normal</option>
+              <option value="lab">Lab</option>
+              <option value="smart">Smart Room</option>
+            </select>
+            <button type="submit" class="btn-primary">Save Classroom</button>
+            <button type="button" id="classroomCancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+            <p id="classroomMessage" class="message"></p>
+          </form>
+          <div class="teacher-table-wrap">
+            <h5>Check Availability</h5>
+            <table class="teacher-table">
+              <thead><tr><th>Name</th><th>Capacity</th><th>Type</th><th>Usage</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="classroomTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="timetable-tile" id="timetablePanel">
+          <h4>Automatic Time Table Generator</h4>
+          <form id="timetableForm" class="editor-form">
+            <label for="ttSemester">Select Semester</label>
+            <input id="ttSemester" type="text" placeholder="Semester 5" required />
+            <label for="ttWorkingDays">Select Working Days (comma separated)</label>
+            <input id="ttWorkingDays" type="text" value="Monday,Tuesday,Wednesday,Thursday,Friday" required />
+            <label for="ttDuration">Set Lecture Duration (minutes)</label>
+            <input id="ttDuration" type="number" min="30" step="5" value="60" required />
+            <button type="submit" class="btn-primary">Generate Time Table</button>
+            <button type="button" id="ttPdfBtn" class="btn-secondary">Export Time Table PDF</button>
+            <p id="ttMessage" class="message"></p>
+            <div id="ttWarning" class="warning-box hidden"></div>
+          </form>
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Faculty</th><th>Classroom</th><th>Semester</th></tr></thead>
+              <tbody id="ttTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="holiday-advanced-tile" id="holidayManagerPanel">
+          <h4>Holiday & Reschedule Manager</h4>
+          <form id="holidayForm" class="editor-form">
+            <label for="holidayDate">Add Holiday Date</label>
+            <input id="holidayDate" type="date" required />
+            <label for="holidayName">Holiday Name</label>
+            <input id="holidayName" type="text" placeholder="Diwali" required />
+            <button type="submit" class="btn-primary">Add Holiday & Auto Reschedule</button>
+            <p id="holidayMessage" class="message"></p>
+            <div id="holidaySuggestions" class="warning-box hidden"></div>
+          </form>
+        </article>
+
+        <article class="attendance-panel-tile" id="teacherAttendancePanel">
+          <h4>Attendance Control Panel</h4>
+          <form id="attendanceOtpForm" class="editor-form">
+            <label for="attClass">Class</label><input id="attClass" type="text" placeholder="Class 10" required />
+            <label for="attDivision">Division</label><input id="attDivision" type="text" placeholder="A" required />
+            <label for="attSubject">Subject</label><input id="attSubject" type="text" placeholder="Math" required />
+            <button type="submit" class="btn-primary">Start OTP Session</button>
+            <button type="button" id="attReportBtn" class="btn-secondary">View Attendance Report</button>
+            <button type="button" id="attExcelBtn" class="btn-secondary">Download Attendance (Excel)</button>
+            <button type="button" id="attPdfBtn" class="btn-secondary">Download Attendance (PDF)</button>
+            <p id="attMessage" class="message"></p>
+          </form>
+          <div class="teacher-table-wrap">
+            <table class="teacher-table">
+              <thead><tr><th>Student</th><th>Class</th><th>Division</th><th>Attendance %</th></tr></thead>
+              <tbody id="attTableBody"></tbody>
+            </table>
+          </div>
+          <div id="defaulterBox" class="warning-box hidden"></div>
+        </article>
+
+        <article class="reports-tile" id="reportsPanel">
+          <h4>Reports & Analytics</h4>
+          <button type="button" id="reportsLoadBtn" class="btn-secondary">Load Reports</button>
+          <p id="reportsMessage" class="message"></p>
+          <div id="reportsSummary" class="slot-list"></div>
+          <div class="chart-grid">
+            <article class="chart-tile"><h4>Teacher Workload</h4><canvas id="teacherWorkloadChart"></canvas></article>
+            <article class="chart-tile"><h4>Subject Distribution</h4><canvas id="subjectDistributionChart"></canvas></article>
+          </div>
+        </article>
+
+        <article class="security-tile" id="securityPanel">
+          <h4>Role & Security Management</h4>
+          <form id="roleForm" class="editor-form">
+            <label for="newRoleName">Create Roles</label>
+            <input id="newRoleName" type="text" placeholder="coordinator" />
+            <button type="submit" class="btn-secondary">Create Role</button>
+          </form>
+          <form id="resetPasswordForm" class="editor-form">
+            <label for="secEmail">Email</label><input id="secEmail" type="email" />
+            <label for="secRole">Role</label><input id="secRole" type="text" />
+            <label for="secPassword">New Password</label><input id="secPassword" type="text" />
+            <button type="submit" class="btn-secondary">Reset Password</button>
+          </form>
+          <form id="accountToggleForm" class="editor-form">
+            <label for="accEmail">Email</label><input id="accEmail" type="email" />
+            <label for="accRole">Role</label><input id="accRole" type="text" />
+            <label for="accEnabled">Enable / Disable Accounts</label>
+            <select id="accEnabled"><option value="true">Enable</option><option value="false">Disable</option></select>
+            <button type="submit" class="btn-secondary">Update Account</button>
+          </form>
+          <div class="teacher-table-wrap">
+            <div class="section-row">
+              <h5>Managed Accounts</h5>
+              <button type="button" id="loadAccountsBtn" class="btn-secondary">Refresh Accounts</button>
+            </div>
+            <table class="teacher-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Linked</th><th>Actions</th></tr></thead>
+              <tbody id="accountsTableBody"></tbody>
+            </table>
+          </div>
+          <button type="button" id="loadLoginActivityBtn" class="btn-secondary">Login Activity Log</button>
+          <div id="securityMessage" class="message"></div>
+          <div id="loginActivityList" class="slot-list"></div>
+        </article>
+
+        <article class="booster-tile" id="featuresPanel">
+          <h4>Advanced Features</h4>
+          <div id="integrationStatus" class="integration-status"></div>
+          <form id="featureForm" class="editor-form">
+            <label><input type="checkbox" id="featDarkMode" /> Dark / Light Mode (Default)</label>
+            <label><input type="checkbox" id="featEmail" /> Email Notification</label>
+            <label><input type="checkbox" id="featSms" /> SMS OTP Integration</label>
+            <label><input type="checkbox" id="featBackup" /> Cloud Backup</label>
+            <button type="submit" class="btn-secondary">Save Feature Flags</button>
+          </form>
+          <form id="emailNotifyForm" class="editor-form">
+            <label>Contacts</label>
+            <div id="notifyContactList" class="notify-contact-list"></div>
+            <label for="notifyTo">Notify Email</label><input id="notifyTo" type="email" placeholder="name@school.edu" />
+            <label for="notifySubject">Subject</label><input id="notifySubject" type="text" placeholder="Schedule Updated" />
+            <label for="notifyBody">Message</label><textarea id="notifyBody" rows="3" placeholder="Type your message here..."></textarea>
+            <button type="submit" class="btn-secondary">Send Email</button>
+          </form>
+          <form id="smsOtpForm" class="editor-form">
+            <label for="smsPhone">Phone</label><input id="smsPhone" type="text" placeholder="+91XXXXXXXXXX" />
+            <button type="submit" class="btn-secondary">Send SMS OTP</button>
+          </form>
+          <button type="button" id="backupBtn" class="btn-secondary">Export Backup JSON</button>
+          <p id="boosterMessage" class="message"></p>
+        </article>
+      </section>
+
+      <section class="admin-overview hidden" id="studentAttendanceSection">
+        <h3>Student Attendance OTP</h3>
+        <article class="attendance-panel-tile" id="studentModuleDataPanel">
+          <h4 id="studentModuleDataTitle">Module Details</h4>
+          <div id="studentModuleDataBody" class="slot-list"></div>
+        </article>
+        <article class="attendance-panel-tile" id="studentOtpPanel">
+          <p id="studentOtpSessionInfo">No active OTP session.</p>
+          <form id="studentOtpForm" class="editor-form">
+            <label for="studentOtp">Enter OTP</label>
+            <input id="studentOtp" type="text" maxlength="6" placeholder="6-digit OTP" required />
+            <button type="button" id="studentRefreshOtpBtn" class="btn-secondary">Refresh Session</button>
+            <button type="submit" class="btn-primary">Submit OTP</button>
+            <p id="studentOtpMessage" class="message"></p>
+          </form>
+        </article>
+      </section>
+
+      <div class="cards" id="dashboardCards"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.config.js"></script>
+  <script src="app.helpers.js"></script>
+  <script src="app.shell.js"></script>
+  <script src="app.js"></script>
+  <script src="app.admin-tools.js"></script>
+</body>
+</html>
